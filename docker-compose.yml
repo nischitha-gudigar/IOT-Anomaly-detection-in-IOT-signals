@@ -1,6 +1,7 @@
 services:
   mosquitto:
     build: ./mosquitto
+    container_name: iotone-mosquitto
     ports:
       - "1883:1883"
     volumes:
@@ -10,4 +11,14 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+  
+  simulator:
+    build: ./simulator
+    container_name: iotone-simulator
+    depends_on:
+      - mosquitto
+    #command: python3 simulator.py
+    command: ["python3", "-u", "simulator.py"]
+
+
 
