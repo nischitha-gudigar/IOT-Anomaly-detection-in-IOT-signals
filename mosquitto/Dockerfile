@@ -1,4 +1,7 @@
-FROM eclipse-mosquitto:2.0.21
+#FROM eclipse-mosquitto:2.0.21
+
+FROM eclipse-mosquitto:latest
+RUN apk update && apk add --no-cache netcat-openbsd
 
 # Install mosquitto-clients and bash for the health check
 RUN apk add --no-cache mosquitto-clients bash
