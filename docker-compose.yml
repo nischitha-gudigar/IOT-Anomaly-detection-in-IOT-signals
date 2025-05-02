@@ -1,0 +1,13 @@
+services:
+  mosquitto:
+    build: ./mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    healthcheck:
+      test: ["CMD", "/mosquitto/config/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
