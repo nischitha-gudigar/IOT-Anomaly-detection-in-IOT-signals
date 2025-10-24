@@ -1,0 +1,204 @@
+{
+  "enterprise_name": "Cement Co.",
+  "enterprise_desc": "Demo cement plant",
+  "plant_id": "Cement_Plant",
+  "capacity_mtpa": 2.5,
+  "mqtt": {
+    "broker": "mosquitto",
+    "port": 1883
+  },
+  "base_ranges": {
+    "vibration": [0, 10],
+    "temperature": [20, 80],
+    "humidity": [30, 90],
+    "torque": [0, 500],
+    "o2_concentration": [0, 25],
+    "belt_load": [0, 1000],
+    "acoustic": [0, 5]
+  },  
+  "base_sampling_intervals": {
+    "vibration": 5.0,
+    "acoustic": 10.0,
+    "temperature": 1.0,
+    "humidity": 2.0,
+    "torque": 1.0,
+    "o2_concentration": 3.0,
+    "belt_load": 2.0
+  },
+  "equipment_sampling_overrides": {
+    "Kiln Drive": { "vibration": 10.0 },
+    "Crusher": { "temperature": 1.0 }
+  },
+  "sensor_counts_per_equipment_base": {
+    "Crusher": {"vibration": 3, "temperature": 2, "acoustic": 1},
+    "Kiln Drive": {"vibration": 8, "temperature": 25, "acoustic": 0},
+    "Cooler Fan": {"temperature": 10, "acoustic": 2},
+    "Conveyor": {"vibration": 2, "temperature": 1, "acoustic": 0},
+    "Mill Motor": {"vibration": 4, "temperature": 2, "acoustic": 0}
+  },
+  "plant_structure": {
+    "lines": [
+      {
+        "line_name": "Kiln Line 1",
+        "departments": [
+          {
+            "department_name": "Raw Mill",
+            "equipments": [
+              {
+                "equipment_name": "Crusher",
+                "sensors": [
+                  {"sensor_type": "Accelerometer", "signals": ["vibration"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]},
+                  {"sensor_type": "Microphone", "signals": ["acoustic"]}
+                ]
+              },
+              {
+                "equipment_name": "Conveyor",
+                "sensors": [
+                  {"sensor_type": "Load Cell", "signals": ["belt_load"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              }
+            ]
+          },
+          {
+            "department_name": "Kiln Section",
+            "equipments": [
+              {
+                "equipment_name": "Kiln Drive",
+                "sensors": [
+                  {"sensor_type": "Accelerometer", "signals": ["vibration"]},
+                  {"sensor_type": "Gas Analyzer", "signals": ["o2_concentration"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              },
+              {
+                "equipment_name": "Cooler Fan",
+                "sensors": [
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]},
+                  {"sensor_type": "Microphone", "signals": ["acoustic"]},
+                  {"sensor_type": "Hygrometer", "signals": ["humidity"]}
+                ]
+              }
+            ]
+          },
+          {
+            "department_name": "Packing",
+            "equipments": [
+              {
+                "equipment_name": "Packing Machine",
+                "sensors": [
+                  {"sensor_type": "Hygrometer", "signals": ["humidity"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              },
+              {
+                "equipment_name": "Labeler",
+                "sensors": [
+                  {"sensor_type": "Load Cell", "signals": ["belt_load"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "line_name": "Kiln Line 2",
+        "departments": [
+          {
+            "department_name": "Clinker Line",
+            "equipments": [
+              {
+                "equipment_name": "Preheater",
+                "sensors": [
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              },
+              {
+                "equipment_name": "Clinker Silo",
+                "sensors": [
+                  {"sensor_type": "Load Cell", "signals": ["belt_load"]},
+                  {"sensor_type": "Gas Analyzer", "signals": ["o2_concentration"]}
+                ]
+              }
+            ]
+          },
+          {
+            "department_name": "Kiln Maintenance",
+            "equipments": [
+              {
+                "equipment_name": "Maintenance Robot",
+                "sensors": [
+                  {"sensor_type": "Accelerometer", "signals": ["vibration"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "line_name": "Kiln Line 3",
+        "departments": [
+          {
+            "department_name": "Cement Grinding",
+            "equipments": [
+              {
+                "equipment_name": "Mill Drive",
+                "sensors": [
+                  {"sensor_type": "Vibration Sensor", "signals": ["vibration"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              },
+              {
+                "equipment_name": "Separator",
+                "sensors": [
+                  {"sensor_type": "Acoustic Sensor", "signals": ["acoustic"]},
+                  {"sensor_type": "Hygrometer", "signals": ["humidity"]}
+                ]
+              }
+            ]
+          },
+          {
+            "department_name": "Storage",
+            "equipments": [
+              {
+                "equipment_name": "Cement Silo",
+                "sensors": [
+                  {"sensor_type": "Load Cell", "signals": ["belt_load"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "line_name": "Kiln Line 4",
+        "departments": [
+          {
+            "department_name": "Dispatch",
+            "equipments": [
+              {
+                "equipment_name": "Truck Loader",
+                "sensors": [
+                  {"sensor_type": "Load Cell", "signals": ["belt_load"]},
+                  {"sensor_type": "Thermocouple", "signals": ["temperature"]}
+                ]
+              },
+              {
+                "equipment_name": "Conveyor Out",
+                "sensors": [
+                  {"sensor_type": "Vibration Sensor", "signals": ["vibration"]},
+                  {"sensor_type": "Microphone", "signals": ["acoustic"]}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "anomaly_rate": 0.03
+}

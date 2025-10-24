@@ -6,9 +6,11 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 COPY simulator.py .
+COPY config/config_local_test.json .
 
-RUN pip install paho-mqtt
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    paho-mqtt \
+    psycopg2-binary
 
-#CMD ["python3", "simulator.py"]
 CMD ["python3", "-u", "simulator.py"]
-
